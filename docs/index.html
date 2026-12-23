@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肇庆文旅 · 山水砚都｜项目展示</title>
+<style>
+:root{--ink:#1f2a2b;--paper:#f6f3ec;--jade:#3d655c;--jade-soft:#e5ece8;--cinnabar:#a84635;--line:#dcd5c8;--muted:#66716e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+h1,h2,h3,.serif{font-family:"Songti SC","SimSun","Noto Serif SC",serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:"Songti SC","SimSun",serif;font-size:20px;font-weight:700;letter-spacing:.08em}
+.brand small{display:block;font-family:"PingFang SC",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:400}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--cinnabar)}
+.hero{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;background:#1f2a2b url("assets/hero-landmarks.jpg") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,32,31,.86) 0%,rgba(20,32,31,.62) 52%,rgba(20,32,31,.25) 100%)}
+.hero-inner{position:relative;padding:72px 0}
+.hero .kicker{font-size:13px;letter-spacing:.22em;color:#d7c7a9;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.25;letter-spacing:.06em;margin-bottom:18px}
+.hero p{font-size:16px;max-width:640px;color:#e4e7e2;margin-bottom:26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;color:#cfd8d3;margin-bottom:32px}
+.hero .meta span::before{content:"·";color:#c9a678;margin-right:8px}
+.btn{display:inline-block;padding:12px 24px;border-radius:2px;font-size:14px;letter-spacing:.04em;transition:.2s}
+.btn-primary{background:var(--cinnabar);color:#fff}
+.btn-primary:hover{background:#8f392b}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;margin-left:12px}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.stat{text-align:center;padding:26px 8px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Songti SC",serif;font-size:28px;color:var(--jade)}
+.stat span{font-size:12px;color:var(--muted)}
+section{padding:72px 0}
+.sec-head{margin-bottom:36px}
+.sec-head .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--cinnabar);margin-bottom:8px}
+.sec-head h2{font-size:30px;letter-spacing:.05em}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:8px;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card-body{padding:22px;flex:1}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .tag{display:inline-block;margin-top:14px;font-size:11px;color:var(--jade);background:var(--jade-soft);padding:3px 9px;letter-spacing:.05em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);padding:28px}
+.panel h3{font-size:19px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.panel ul{list-style:none;font-size:14px}
+.panel li{padding:7px 0;border-bottom:1px dashed var(--line);color:#3b4745}
+.panel li:last-child{border-bottom:0}
+.panel li b{color:var(--jade);font-weight:600}
+.video-box{background:#182120;padding:14px;border-radius:2px}
+.video-box video{width:100%;display:block;background:#000}
+.note{background:var(--jade-soft);border-left:3px solid var(--jade);padding:16px 20px;font-size:13.5px;margin-top:22px;color:#334b46}
+code{background:#ebe6dc;padding:2px 6px;font-size:12.5px;color:var(--cinnabar)}
+footer{background:#1f2a2b;color:#c6cfcb;padding:36px 0;font-size:13px}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#e2c8a4}
+@media(max-width:860px){.stats .grid{grid-template-columns:repeat(3,1fr)}.cards,.two{grid-template-columns:1fr}.nav-links{display:none}.hero{min-height:440px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">肇庆文旅 · 山水砚都<small>ZHAOQING CULTURE &amp; TOURISM</small></a>
+    <nav class="nav-links">
+      <a href="#features">功能模块</a><a href="#tech">技术架构</a><a href="#video">演示视频</a><a href="#start">运行方式</a>
+      <a href="https://github.com/huahua09-17/zhaoqing-tourism" target="_blank" rel="noopener">源码仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="kicker">WEB 应用开发综合实践 · 课程考查作品</div>
+    <h1>以山水为卷，<br>以代码记录砚都</h1>
+    <p>基于 Spring Boot 3 的肇庆文旅网站，融合「智能导游小庆」与文旅文创商城，以真实摄影呈现七星岩、星湖、鼎湖山、包公祠、德庆孔庙等岭南风物。</p>
+    <div class="meta">
+      <span>设计者：何宇华</span><span>学号：2520601502</span><span>计算机科学与技术 5 班</span><span>任课教师：许亚菲</span>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/huahua09-17/zhaoqing-tourism" target="_blank" rel="noopener">查看完整源码</a>
+    <a class="btn btn-ghost" href="#video">观看演示视频</a>
+  </div>
+</div>
+
+<div class="stats"><div class="wrap grid">
+  <div class="stat"><b>26</b><span>真实景区</span></div>
+  <div class="stat"><b>5</b><span>主题线路</span></div>
+  <div class="stat"><b>38</b><span>文创商品</span></div>
+  <div class="stat"><b>42</b><span>游客评论</span></div>
+  <div class="stat"><b>20</b><span>数据库表</span></div>
+  <div class="stat"><b>70</b><span>实景照片</span></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">FUNCTIONS</div><h2>功能模块</h2><p>前台面向游客提供景点、线路、导游与商城服务；后台按角色划分内容运营与系统监控职责。</p></div>
+  <div class="cards">
+    <div class="card"><img src="assets/spot-01.jpg" alt="七星岩实景"><div class="card-body"><h3>景点巡礼</h3><p>26 处肇庆代表性景区，支持关键词、分类与县市区组合筛选，详情页含实景图集、游览提示与游客评论。</p><span class="tag">景点 · 评论 · 收藏</span></div></div>
+    <div class="card"><img src="assets/route-01.jpg" alt="精品线路实景"><div class="card-body"><h3>精品线路与预约</h3><p>5 条主题游线，登录后预约行程，消息总线异步生成站内通知；订单与预约在个人中心统一查看。</p><span class="tag">预约 · 异步通知</span></div></div>
+    <div class="card"><img src="assets/spot-10.jpg" alt="星湖实景"><div class="card-body"><h3>智能导游「小庆」</h3><p>意图识别、知识库检索与景点实体匹配，结合收藏与浏览足迹做个性化推荐，支持多轮对话记录。</p><span class="tag">创意功能 · 14 条知识</span></div></div>
+    <div class="card"><img src="assets/zongzi.jpg" alt="肇庆裹蒸粽"><div class="card-body"><h3>文旅文创商城</h3><p>裹蒸粽、端砚、鼎湖山茶、德庆肉桂等 38 件特色商品；购物车、下单扣库存、订单管理形成完整闭环。</p><span class="tag">商城 · 库存事务</span></div></div>
+    <div class="card"><img src="assets/duanyan.jpg" alt="端砚"><div class="card-body"><h3>角色与权限控制</h3><p>BCrypt 密码加密，RBAC 模型含 23 个权限点；ADMIN / CURATOR / TOURIST 三角色，URL 级与方法级双重拦截。</p><span class="tag">Spring Security 6</span></div></div>
+    <div class="card"><img src="assets/rougui.jpg" alt="德庆肉桂"><div class="card-body"><h3>后台运营与监控</h3><p>策划员管理景点、线路、评论与商品；管理员查看缓存命中率、消息队列、接口耗时与权限矩阵。</p><span class="tag">Caffeine · AOP · 消息总线</span></div></div>
+  </div>
+</div></section>
+
+<section id="tech" style="background:#eeeae0"><div class="wrap two">
+  <div class="panel"><h3>技术栈</h3><ul>
+    <li><b>核心框架：</b>Spring Boot 3.4.5、Spring MVC、Thymeleaf</li>
+    <li><b>持久层：</b>Spring Data JPA / Hibernate、H2（默认）、MySQL 8 Profile</li>
+    <li><b>安全：</b>Spring Security 6、BCrypt、RBAC 23 权限点</li>
+    <li><b>缓存与异步：</b>Caffeine Cache、@Async、定时任务、AOP 耗时统计</li>
+    <li><b>消息：</b>发布/订阅消息总线（内嵌默认 + RabbitMQ Profile）</li>
+    <li><b>工程化：</b>Maven Wrapper、一键启动脚本、20 张表 SQL 脚本</li>
+  </ul></div>
+  <div class="panel"><h3>项目资料</h3><ul>
+    <li><b>项目说明文档：</b><code>项目说明文档/肇庆文旅网站项目说明文档_何宇华.docx</code></li>
+    <li><b>演示视频：</b><code>系统演示视频/肇庆文旅网站演示视频_何宇华.mp4</code>（4 分 17 秒）</li>
+    <li><b>数据库脚本：</b><code>src/main/resources/sql/schema.sql</code>、<code>data.sql</code></li>
+    <li><b>启动脚本：</b><code>启动项目.bat</code> / <code>run.sh</code> / <code>mvnw</code></li>
+    <li><b>运行环境：</b>JDK 17 及以上，首次启动需联网下载 Maven 与依赖</li>
+  </ul>
+  <div class="note">本页为 GitHub Pages 静态项目展示页，用于介绍与资料下载；完整可交互的 Spring Boot 应用请按下方方式在本地启动，或部署到支持 Java 的云平台运行。</div>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">DEMO</div><h2>系统演示视频</h2><p>4 分 17 秒，完整演示注册登录、三角色权限隔离、景点与线路、智能导游「小庆」、商城下单、缓存命中率与消息队列监控。</p></div>
+  <div class="video-box">
+    <video controls preload="none" playsinline src="https://raw.githubusercontent.com/huahua09-17/zhaoqing-tourism/main/%E7%B3%BB%E7%BB%9F%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91/%E8%82%87%E5%BA%86%E6%96%87%E6%97%85%E7%BD%91%E7%AB%99%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91_%E4%BD%95%E5%AE%87%E5%8D%8E.mp4"></video>
+  </div>
+</div></section>
+
+<section id="start" style="background:#eeeae0"><div class="wrap two">
+  <div class="panel"><h3>快速启动</h3><ul>
+    <li><b>Windows：</b>双击根目录 <code>启动项目.bat</code></li>
+    <li><b>命令行：</b><code>./mvnw spring-boot:run</code>（Windows 用 <code>mvnw.cmd spring-boot:run</code>）</li>
+    <li><b>macOS / Linux：</b><code>./run.sh</code></li>
+    <li><b>IDE：</b>导入 <code>pom.xml</code>，运行 <code>ZhaoqingTourismApplication</code></li>
+    <li><b>首页：</b><code>http://localhost:8080/</code>　<b>H2 控制台：</b><code>/h2-console</code>（sa / 空密码）</li>
+  </ul></div>
+  <div class="panel"><h3>测试账号</h3><ul>
+    <li><b>管理员：</b><code>admin / admin123</code> — 系统监控、权限矩阵、全量管理</li>
+    <li><b>策划员：</b><code>curator / curator123</code> — 景点、线路、评论与商品运营</li>
+    <li><b>游客：</b><code>tourist / tourist123</code> — 收藏、评论、预约、商城</li>
+    <li><b>演示账号：</b><code>demo / 123456</code> — 前台完整体验</li>
+    <li><b>自助注册：</b><code>/register</code> 注册后自动分配 TOURIST 角色</li>
+  </ul></div>
+</div></section>
+
+<footer><div class="wrap row">
+  <div>肇庆文旅 · 山水砚都　|　《Web应用开发综合实践》课程作品</div>
+  <div>何宇华 · 2520601502 · 计算机科学与技术 5 班 · 任课教师 许亚菲 · 科创楼103</div>
+  <div><a href="https://github.com/huahua09-17/zhaoqing-tourism" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a></div>
+</div></footer>
+</body>
+</html>
