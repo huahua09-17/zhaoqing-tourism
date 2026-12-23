@@ -12,7 +12,7 @@ import java.util.UUID;
 
 /**
  * 内嵌轻量级消息代理（发布/订阅 + 异步消费 + 消息落库可观测）：
- * 保证测试老师无需安装 RabbitMQ 即可完整体验消息中间件机制。
+ * 保证无需安装外部消息服务即可完整体验消息中间件机制。
  */
 @Component
 @ConditionalOnProperty(name = "app.messaging.mode", havingValue = "embedded", matchIfMissing = true)

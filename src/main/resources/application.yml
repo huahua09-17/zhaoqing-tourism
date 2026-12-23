@@ -8,7 +8,7 @@ server:
 spring:
   application:
     name: zhaoqing-tourism
-  # 默认使用 H2 内存数据库，开箱即用；如需 MySQL 请激活 mysql Profile
+  # 默认使用 H2 内存数据库，开箱即用
   datasource:
     url: jdbc:h2:mem:zhaoqingdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
@@ -41,10 +41,7 @@ spring:
     type: caffeine
     caffeine:
       spec: maximumSize=500,expireAfterWrite=300s,recordStats
-  # 默认禁用 RabbitMQ 自动配置，使用项目内嵌消息代理；
-  # 若本机已安装 RabbitMQ，可启动参数增加 --spring.profiles.active=rabbitmq
-  autoconfigure:
-    exclude: org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+  # 消息中间件使用项目内嵌发布/订阅消息总线，无需外部消息服务
   async:
     request-timeout: 30000
 

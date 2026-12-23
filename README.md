@@ -21,8 +21,8 @@
 ## 技术栈
 
 - **核心**：Spring Boot 3.4.5、Spring MVC、Thymeleaf、Spring Data JPA / Hibernate、Spring Security 6、BCrypt、Validation
-- **数据库**：H2 内存数据库（默认零配置启动）；提供 MySQL 8 Profile（`application-mysql.yml`）
-- **加分技术**：Caffeine 缓存、`@Async` 异步任务、发布/订阅消息总线（含 RabbitMQ Profile）、Spring AOP 耗时统计、定时任务
+- **数据库**：H2 内存数据库（默认零配置启动，无需外部数据库服务）
+- **加分技术**：Caffeine 缓存、`@Async` 异步任务、发布/订阅消息总线、Spring AOP 耗时统计、定时任务
 - **资源**：70 张本地化真实摄影图片、Maven Wrapper、一键启动脚本
 
 ## 本地启动
@@ -56,7 +56,7 @@
 3. Render 读取 `render.yaml` 后点击 **Apply**，等待 Maven 构建完成即获得 `https://<服务名>.onrender.com` 公网地址。
 4. 也可选择 **New + → Web Service** → 连接本仓库 → Runtime 选 `Java`，Build Command 填 `./mvnw -B -DskipTests clean package`，Start Command 填 `java -jar target/zhaoqing-tourism-1.0.0.jar`。
 
-说明：`application.yml` 中端口配置为 `${PORT:8080}`，本地默认 8080，云端自动读取 Render 注入的 `PORT` 环境变量。默认使用 H2 内存数据库，服务重启后数据恢复到初始测试数据，适合演示；如需持久化可激活 `mysql` Profile 并配置外部 MySQL。
+说明：`application.yml` 中端口配置为 `${PORT:8080}`，本地默认 8080，云端自动读取托管平台注入的 `PORT` 环境变量。默认使用 H2 内存数据库，服务重启后数据恢复到初始测试数据，适合演示。
 
 > 免费层在长时间无访问后会休眠，首次打开需等待约 30–60 秒唤醒。
 
