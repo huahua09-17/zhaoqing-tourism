@@ -1,0 +1,69 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: zhaoqing-tourism
+  # 默认使用 H2 内存数据库，开箱即用；如需 MySQL 请激活 mysql Profile
+  datasource:
+    url: jdbc:h2:mem:zhaoqingdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      data-locations: classpath:sql/data.sql
+      encoding: UTF-8
+      continue-on-error: false
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=300s,recordStats
+  # 默认禁用 RabbitMQ 自动配置，使用项目内嵌消息代理；
+  # 若本机已安装 RabbitMQ，可启动参数增加 --spring.profiles.active=rabbitmq
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+  async:
+    request-timeout: 30000
+
+logging:
+  level:
+    com.zhaoqing.tourism: INFO
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: ERROR
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+app:
+  site:
+    name: 肇庆文旅 · 山水砚都
+    author: 何宇华
+    course: Web应用开发综合实践
+    student-id: "2520601502"
+    className: "计算机科学与技术5班"
+    teacher: 许亚菲
+    location: "科创楼103"
+  guide:
+    name: 小庆
+    greeting: "您好，我是肇庆智能导游「小庆」！想了解七星岩、鼎湖山，还是规划一条砚都漫游路线？"

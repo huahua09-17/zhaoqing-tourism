@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的订单 · 肇庆文旅商城</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-shop"><div class="container">
+  <div class="breadcrumb">首页 / 文旅商城 / 我的订单</div>
+  <h1>我的商城订单</h1>
+  <p>一共下过 <b th:text="${#lists.size(orders)}">0</b> 单，发货进度都记在这里</p>
+  <span class="hero-caption">摄于 · 星湖牌坊广场</span>
+</div></section>
+
+<div class="container section">
+  <div class="alert alert-success" th:if="${param.ordered != null}"
+       th:text="'下单成功！订单号：' + ${param.ordered[0]} + '，发货消息会显示在站内通知里。'">下单成功</div>
+
+  <div class="panel" th:each="o : ${orders}" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div><b th:text="${o.orderNo}">订单号</b>
+        <span style="color:#829794;margin-left:10px" th:text="${#temporals.format(o.createdAt, 'yyyy-MM-dd HH:mm')}">时间</span></div>
+      <div><span class="status" th:classappend="'status-' + ${o.status}" th:text="${o.status}">PAID</span>
+        <b style="margin-left:14px;color:#c0392b">¥<span th:text="${o.totalAmount}">0</span></b></div>
+    </div>
+    <div style="margin-top:12px">
+      <div th:each="it : ${o.items}" style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px dashed #e2ece9">
+        <img th:src="${it.imageUrl ?: '/images/real/shop/zongzi.jpg'}" th:alt="${it.productName}"
+             style="width:56px;height:42px;object-fit:cover;border-radius:6px">
+        <span style="flex:1" th:text="${it.productName}">商品</span>
+        <span class="tag" th:text="'× ' + ${it.quantity}">×1</span>
+        <b th:text="'¥' + ${it.subtotal}">¥0</b>
+      </div>
+    </div>
+    <div style="margin-top:10px;color:#627a76;font-size:13px"
+         th:text="'收货：' + ${o.receiverName} + ' ' + ${o.receiverPhone} + ' · ' + ${o.address}">收货信息</div>
+  </div>
+  <div class="alert alert-info" th:if="${#lists.isEmpty(orders)}">
+    暂无订单记录。<a href="/shop">去挑选砚都好物 →</a>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+</body>
+</html>

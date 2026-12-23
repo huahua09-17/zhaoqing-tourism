@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>权限不足 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap"><div class="auth-card" style="text-align:center">
+  <div style="font-size:60px">🔒</div>
+  <h2>403 · 权限不足</h2>
+  <p class="sub">当前账号角色不具备访问该功能的权限。系统采用基于角色的访问控制（RBAC），
+    游客、文旅策划员与系统管理员分别拥有不同的功能集合。</p>
+  <a class="btn btn-primary" href="/">返回首页</a>
+  <a class="btn btn-ghost" href="/login">切换账号</a>
+</div></main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

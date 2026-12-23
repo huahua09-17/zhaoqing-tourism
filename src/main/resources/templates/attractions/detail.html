@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title th:text="${spot.name} + ' · 肇庆文旅'">景点详情</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container section">
+  <div class="breadcrumb" style="color:var(--muted);margin-bottom:14px">
+    <a href="/">首页</a> / <a href="/attractions">景点巡礼</a> / <span th:text="${spot.name}">景点</span>
+  </div>
+  <div class="detail-layout">
+    <div>
+      <div class="detail-cover"><img th:src="${spot.imageUrl}" th:alt="${spot.name}"></div>
+      <div class="panel">
+        <h3>景区介绍</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="tag" th:text="${spot.category}">自然风光</span>
+          <span class="tag" th:text="${spot.level} + '级景区'">AAAA</span>
+          <span class="tag" th:each="t : ${#strings.listSplit(spot.tags ?: '', ',')}" th:text="${t}">标签</span>
+        </div>
+        <p th:text="${spot.description}" style="color:var(--ink-2);margin:0 0 14px">详细介绍</p>
+        <div class="alert alert-info" th:if="${spot.highlight != null}" th:text="'✨ 特色亮点：' + ${spot.highlight}">亮点</div>
+      </div>
+
+      <div class="panel">
+        <h3>游客评价（<span th:text="${#lists.size(comments)}">0</span>）</h3>
+        <div class="alert alert-success" th:if="${param.commented != null}">评论已收到，等策划员看过就会显示出来，届时站内也会给您留一条消息。</div>
+        <form method="post" th:action="@{'/attractions/' + ${spot.id} + '/comments'}" th:if="${currentUser != null}" style="margin-bottom:20px">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <div class="field" style="margin-bottom:10px"><label>分享您的游览体验</label>
+            <textarea name="content" rows="3" placeholder="写下景点印象、游玩建议或美食推荐…" required></textarea></div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <select name="rating" style="width:130px">
+              <option value="5">★★★★★ 5分</option><option value="4">★★★★☆ 4分</option>
+              <option value="3">★★★☆☆ 3分</option><option value="2">★★☆☆☆ 2分</option><option value="1">★☆☆☆☆ 1分</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="submit">发表评论</button>
+          </div>
+        </form>
+        <p th:if="${currentUser == null}" style="color:var(--muted);font-size:13px">
+          <a href="/login" style="color:var(--jade);font-weight:600">登录</a> 后即可发表评论与收藏景点。</p>
+        <div class="comment-item" th:each="c : ${comments}">
+          <div class="comment-head">
+            <img th:src="${c.user.avatar ?: '/images/avatar-tourist.svg'}" alt="">
+            <b th:text="${c.user.realName}">游客</b>
+            <span style="color:var(--gold)" th:text="${'★'.repeat(c.rating)}">★★★★★</span>
+            <span class="time" th:text="${#temporals.format(c.createdAt,'yyyy-MM-dd HH:mm')}">2026-12-01</span>
+          </div>
+          <div th:text="${c.content}" style="font-size:14px;color:var(--ink-2)">评论内容</div>
+        </div>
+        <p th:if="${#lists.isEmpty(comments)}" style="color:var(--muted);font-size:13px">暂无评论，欢迎成为第一位分享者。</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3 th:text="${spot.name}">景点名称</h3>
+        <div class="info-grid">
+          <div class="info-item"><small>所在区域</small><b th:text="${spot.district}">端州区</b></div>
+          <div class="info-item"><small>景区等级</small><b th:text="${spot.level}">AAAA</b></div>
+          <div class="info-item"><small>门票价格</small><b class="price" th:classappend="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? 'free'"
+                th:text="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? '免费' : '¥' + ${spot.ticketPrice.stripTrailingZeros().toPlainString()}">¥70</b></div>
+          <div class="info-item"><small>建议时长</small><b th:text="${spot.durationMinutes} + ' 分钟'">120 分钟</b></div>
+          <div class="info-item"><small>开放时间</small><b th:text="${spot.openTime}">08:00-17:30</b></div>
+          <div class="info-item"><small>最佳季节</small><b th:text="${spot.bestSeason ?: '四季皆宜'}">四季皆宜</b></div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 14px">📍 <span th:text="${spot.address}">地址</span></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <form method="post" th:action="@{'/attractions/' + ${spot.id} + '/favorite'}" th:if="${currentUser != null}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="btn btn-sm" th:classappend="${isFavorite} ? 'btn-gold' : 'btn-outline'" type="submit"
+                    th:text="${isFavorite} ? '★ 已收藏' : '☆ 收藏景点'">☆ 收藏景点</button>
+          </form>
+          <a class="btn btn-sm btn-primary" th:href="@{'/guide?question=' + ${'介绍一下' + spot.name}}">🤖 问小庆</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>猜您还喜欢</h3>
+        <a class="chat-spot" style="display:flex;margin-bottom:10px" th:each="s : ${related}" th:href="@{'/attractions/' + ${s.id}}">
+          <img th:src="${s.imageUrl}" alt=""><span><b th:text="${s.name}">景点</b><br><small th:text="${s.district}">区域</small></span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

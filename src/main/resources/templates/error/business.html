@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>操作提示 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap"><div class="auth-card" style="text-align:center">
+  <div style="font-size:52px">📌</div>
+  <h2 th:text="${errorTitle ?: '操作提示'}">操作提示</h2>
+  <p class="sub" th:text="${errorMessage}">请求参数有误</p>
+  <a class="btn btn-primary" href="javascript:history.back()">返回上一页</a>
+  <a class="btn btn-ghost" href="/">返回首页</a>
+</div></main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title th:text="${product.name} + ' · 肇庆文旅商城'">商品详情</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-shop"><div class="container">
+  <div class="breadcrumb">首页 / 文旅商城 / 商品详情</div>
+  <h1 th:text="${product.name}">商品详情</h1>
+  <p th:text="${product.category} + ' · ' + ${product.origin}">分类 · 产地</p>
+  <span class="hero-caption">摄于 · 星湖牌坊广场</span>
+</div></section>
+
+<div class="container section">
+  <div class="detail-layout">
+    <div class="shop-detail-img"><img th:src="${product.imageUrl}" th:alt="${product.name}"></div>
+    <div class="panel">
+      <div class="tag" th:text="${product.category}">分类</div>
+      <h2 style="margin:12px 0" th:text="${product.name}">商品名称</h2>
+      <p style="color:#5b706d;line-height:1.7" th:text="${product.summary}">规格</p>
+      <div class="product-price" style="margin:14px 0">¥<span th:text="${product.price}">0</span>
+        <small th:if="${product.originalPrice != null}" th:text="'¥' + ${product.originalPrice}">¥0</small></div>
+      <div class="info-grid">
+        <div class="info-item"><span>产地</span><b th:text="${product.origin}">肇庆市</b></div>
+        <div class="info-item"><span>库存</span><b th:text="${product.stock} + ' 件'">0 件</b></div>
+        <div class="info-item"><span>累计销量</span><b th:text="${product.sales} + ' 件'">0 件</b></div>
+        <div class="info-item"><span>状态</span><b th:text="${product.status == 'ACTIVE'} ? '在售' : '已下架'">在售</b></div>
+      </div>
+      <h3 style="margin-top:20px;font-size:15px">商品介绍</h3>
+      <p style="color:#45605c;line-height:1.8" th:text="${product.description}">商品描述</p>
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+        <form method="post" th:action="@{'/shop/cart/add/' + ${product.id}}">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <input class="qty-input" type="number" name="quantity" value="1" min="1" th:max="${product.stock}">
+          <button class="btn btn-primary" type="submit">加入购物车</button>
+        </form>
+        <form method="post" th:action="@{'/shop/cart/add/' + ${product.id}}">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="redirect" value="/shop/checkout">
+          <button class="btn btn-gold" type="submit">立即购买</button>
+        </form>
+        <a class="btn btn-ghost" href="/shop">继续逛逛</a>
+      </div>
+      <p style="font-size:12px;color:#859793;margin-top:12px">图片为商品实景照片，文案与价格为课程演示数据。</p>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom:0">
+    <div class="section-head"><div><h2>更多砚都好物</h2><p>智能导游「小庆」推荐搭配</p></div>
+      <a href="/shop">查看全部 →</a></div>
+    <div class="grid grid-4">
+      <a class="card product-card" th:each="p : ${recommend}" th:href="@{'/shop/product/' + ${p.id}}">
+        <div class="product-img"><img th:src="${p.imageUrl}" th:alt="${p.name}" loading="lazy"></div>
+        <div class="product-body"><h3 th:text="${p.name}">商品</h3>
+          <div class="product-price">¥<span th:text="${p.price}">0</span></div></div>
+      </a>
+    </div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+</body>
+</html>

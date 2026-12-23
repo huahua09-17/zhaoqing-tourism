@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title th:text="${route.title} + ' · 肇庆文旅'">线路详情</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container section">
+  <div class="breadcrumb" style="color:var(--muted);margin-bottom:14px">
+    <a href="/">首页</a> / <a href="/routes">精品线路</a> / <span th:text="${route.title}">线路</span>
+  </div>
+  <div class="detail-layout">
+    <div>
+      <div class="detail-cover"><img th:src="${route.coverUrl}" th:alt="${route.title}"></div>
+      <div class="panel">
+        <h3>线路说明</h3>
+        <p th:text="${route.description}" style="color:var(--ink-2)">线路描述</p>
+        <div class="alert alert-info" th:if="${route.highlights != null}" th:text="'✨ 行程亮点：' + ${route.highlights}">亮点</div>
+      </div>
+      <div class="panel">
+        <h3>每日行程安排</h3>
+        <div th:each="s : ${spots}" style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center">
+          <div style="background:var(--jade);color:#fff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap"
+               th:text="'第' + ${s.dayNo} + '天'">第1天</div>
+          <img th:src="${s.attraction.imageUrl}" alt="" style="width:76px;height:52px;object-fit:cover;border-radius:8px">
+          <div style="flex:1">
+            <a th:href="@{'/attractions/' + ${s.attraction.id}}" style="font-weight:700;color:var(--jade)" th:text="${s.attraction.name}">景点</a>
+            <div style="font-size:12px;color:var(--muted)" th:text="${s.note ?: s.attraction.summary}">备注</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3 th:text="${route.title}">线路</h3>
+        <div class="info-grid">
+          <div class="info-item"><small>行程天数</small><b th:text="${route.days} + ' 天'">2 天</b></div>
+          <div class="info-item"><small>主题分类</small><b th:text="${route.theme}">山水秘境</b></div>
+          <div class="info-item"><small>强度</small><b th:text="${route.difficulty}">轻松</b></div>
+          <div class="info-item"><small>参考价</small><b class="price" th:text="'¥' + ${route.price.stripTrailingZeros().toPlainString()}">¥398</b></div>
+        </div>
+        <a class="btn btn-primary btn-block" th:href="@{/bookings/new(routeId=${route.id})}">预约此行程 →</a>
+        <a class="btn btn-outline btn-block" style="margin-top:10px" href="/guide">🤖 让小庆定制行程</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>景点巡礼 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-attractions"><div class="container">
+  <div class="breadcrumb">首页 / 景点巡礼</div>
+  <h1>肇庆景点巡礼</h1>
+  <p>峰林、古镇、湿地、老街——慢慢走完这 <b th:text="${#lists.size(spots)}">26</b> 处肇庆好风景</p>
+  <span class="hero-caption">摄于 · 七星岩水月岩云</span>
+</div></section>
+<div class="container section">
+  <p class="field-note">本地人小提醒：星湖与七星岩早晚光线最好；鼎湖山比市区凉两三度，带件薄外套；德庆、封开路程较远，安排一整天更从容。</p>
+  <form class="filter-bar" method="get" action="/attractions">
+    <div class="field"><label>关键词</label><input type="text" name="keyword" th:value="${keyword}" placeholder="景点名 / 特色 / 标签"></div>
+    <div class="field"><label>分类</label>
+      <select name="category">
+        <option value="">全部分类</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}">自然风光</option>
+      </select></div>
+    <div class="field"><label>县市区</label>
+      <select name="district">
+        <option value="">全部区域</option>
+        <option th:each="d : ${districts}" th:value="${d}" th:text="${d}" th:selected="${d == district}">端州区</option>
+      </select></div>
+    <button class="btn btn-primary" type="submit">筛 选</button>
+    <a class="btn btn-ghost" href="/attractions">重 置</a>
+  </form>
+
+  <div class="grid grid-3" th:if="${!#lists.isEmpty(spots)}">
+    <a class="card" th:each="spot : ${spots}" th:href="@{'/attractions/' + ${spot.id}}">
+      <div class="card-img"><img th:src="${spot.imageUrl}" th:alt="${spot.name}">
+        <span class="card-badge" th:text="${spot.category}">自然风光</span>
+        <span class="card-badge gold" style="left:auto;right:12px" th:text="${spot.level}">AAAA</span>
+      </div>
+      <div class="card-body">
+        <h3 th:text="${spot.name}">七星岩</h3>
+        <p th:text="${spot.summary}">简介</p>
+        <div style="margin-top:8px">
+          <span class="tag" th:each="t : ${#strings.listSplit(spot.tags ?: '', ',')}" th:text="${t}">标签</span>
+        </div>
+        <div class="card-meta">
+          <span th:text="${spot.district} + ' · ★' + ${spot.rating}">端州区</span>
+          <span class="price" th:classappend="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? 'free'"
+                th:text="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? '免费' : '¥' + ${spot.ticketPrice.stripTrailingZeros().toPlainString()}">¥70</span>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="panel" th:if="${#lists.isEmpty(spots)}" style="text-align:center">
+    <h3>没有找到匹配的景点</h3><p style="color:var(--muted)">试试更换关键词，或向智能导游「小庆」提问～</p>
+    <a class="btn btn-primary" href="/guide">问问小庆</a>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

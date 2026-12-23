@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">砚</span>
+      <span class="brand-text">
+        <strong th:text="${site.name}">肇庆文旅 · 山水砚都</strong>
+        <small>端州 · 星湖 · 鼎湖山</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="/" th:classappend="${currentUri == '/'} ? 'active'">首页</a>
+      <a href="/attractions" th:classappend="${#strings.startsWith(currentUri,'/attractions')} ? 'active'">景点巡礼</a>
+      <a href="/routes" th:classappend="${#strings.startsWith(currentUri,'/routes')} ? 'active'">精品线路</a>
+      <a href="/shop" th:classappend="${#strings.startsWith(currentUri,'/shop')} ? 'active'">文旅商城<span class="cart-badge" th:if="${cartCount != null and cartCount > 0}" th:text="${cartCount}">0</span></a>
+      <a href="/guide" th:classappend="${#strings.startsWith(currentUri,'/guide')} ? 'active'">智能导游·小庆</a>
+      <a href="/my" th:if="${currentUser != null}" th:classappend="${#strings.startsWith(currentUri,'/my')} ? 'active'">个人中心</a>
+      <a href="/curator" th:if="${currentUser != null and currentUser.hasRole('CURATOR')}">策划工作台</a>
+      <a href="/admin" th:if="${currentUser != null and currentUser.hasRole('ADMIN')}">管理后台</a>
+    </nav>
+    <div class="nav-actions">
+      <th:block th:if="${currentUser != null}">
+        <a class="bell" href="/my" title="站内通知">🔔<span class="bell-badge" th:if="${unreadCount > 0}" th:text="${unreadCount > 99 ? '99+' : unreadCount}">1</span></a>
+        <a class="user-pill" href="/my">
+          <img th:src="${currentUser.avatar ?: '/images/avatar-tourist.svg'}" alt="头像">
+          <span th:text="${currentUser.realName}">游客</span>
+          <span class="role-tag" th:text="${currentUser.roleNames}">角色</span>
+        </a>
+        <form method="post" action="/logout" style="display:inline">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <button class="btn btn-ghost btn-sm" type="submit">退出</button>
+        </form>
+      </th:block>
+      <th:block th:if="${currentUser == null}">
+        <a class="btn btn-ghost btn-sm" href="/login">登录</a>
+        <a class="btn btn-primary btn-sm" href="/register">免费注册</a>
+      </th:block>
+    </div>
+  </div>
+</header>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}">
+  <meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title th:text="${site.name} + ' · 智能导游小庆'">肇庆文旅 · 山水砚都</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="hero">
+  <svg class="hero-mountains" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 180 L0 110 Q120 30 240 105 T480 95 T720 120 T960 70 T1200 110 T1440 80 L1440 180 Z" fill="#ffffff" opacity=".35"/>
+    <path d="M0 180 L0 145 Q180 80 360 140 T720 130 T1080 145 T1440 120 L1440 180 Z" fill="#ffffff" opacity=".25"/>
+  </svg>
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-eyebrow">《<span th:text="${site.course}">Web应用开发综合实践</span>》课程设计 · 肇庆漫游手记</span>
+      <h1>山水砚都<br><em>智游肇庆</em></h1>
+      <p class="lead">七岩列北斗，鼎湖栖绿洲。26 处山水老街、5 条走熟了的路线，
+        问小庆一句今天去哪，顺手带两样砚都手信回家。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="/attractions">探索肇庆景点 →</a>
+        <a class="btn btn-ghost" href="/guide">问问小庆</a>
+        <a class="btn btn-ghost" href="/routes">精品线路</a>
+      </div>
+      <div class="author-credit">
+        <span>👤 课程设计者：</span><b th:text="${site.author}">何宇华</b>
+        <span> ｜ 学号：<b th:text="${site.studentId}">2520601502</b></span>
+        <span> ｜ <b th:text="${site.className}">计算机科学与技术5班</b></span>
+        <span> ｜ 任课教师：<b th:text="${site.teacher}">许亚菲</b></span>
+        <span> ｜ <b th:text="${site.location}">科创楼103</b></span>
+        <span th:if="${currentUser != null}"> ｜ 当前登录：<b th:text="${currentUser.realName}">游客</b></span>
+      </div>
+      <div class="alert alert-success" style="margin-top:16px;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)" th:if="${param.welcome != null}">
+        欢迎回来，<b th:text="${currentUser != null ? currentUser.realName : '游客'}">游客</b>！今天想去哪走走？
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3><img src="/images/xiaoqing.svg" alt="小庆"> 智能导游「小庆」在线</h3>
+      <div class="guide-preview">
+        <div class="q">游客：第一次来肇庆去哪玩？</div>
+        <div class="a" th:text="${site.author} + '，小庆为您推荐经典三连：①七星岩——看七座岩峰与千年摩崖石刻；②鼎湖山——北回归线上的天然氧吧；③端州老街——用一颗热腾腾的裹蒸粽收尾。'">
+          小庆为您推荐经典三连：七星岩、鼎湖山、端州老街。
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-sm btn-gold" href="/guide">立即与小庆对话</a>
+        <a class="btn btn-sm btn-ghost" href="/register">注册一个账号</a>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:14px 0 0">小庆记得七星岩几点起雾，也记得你收藏过的那几处风景。</p>
+    </div>
+  </div>
+  <div class="container hero-landmarks">
+    <div class="hero-landmarks-title">肇庆地标 · 点开看看</div>
+    <div class="hero-landmarks-row">
+      <a class="landmark-chip" href="/attractions/1"><img src="/images/real/spot-01.jpg" alt="七星岩"><span>七星岩</span></a>
+      <a class="landmark-chip" href="/attractions/20"><img src="/images/real/spot-20.jpg" alt="星湖"><span>星湖</span></a>
+      <a class="landmark-chip" href="/attractions/19"><img src="/images/real/spot-19.jpg" alt="蝴蝶谷"><span>蝴蝶谷</span></a>
+      <a class="landmark-chip" href="/attractions/2"><img src="/images/real/spot-02.jpg" alt="鼎湖山"><span>鼎湖山</span></a>
+      <a class="landmark-chip" href="/attractions/17"><img src="/images/real/spot-17.jpg" alt="包公祠"><span>包公祠</span></a>
+      <a class="landmark-chip" href="/attractions/18"><img src="/images/real/spot-18.jpg" alt="德庆孔庙"><span>德庆孔庙</span></a>
+      <a class="landmark-chip" href="/attractions/21"><img src="/images/real/spot-21.jpg" alt="香山纪念亭"><span>香山纪念亭</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stat-strip">
+    <div class="stat-box"><b th:text="${totalSpots}">16</b><span>收录肇庆代表性景区</span></div>
+    <div class="stat-box"><b th:text="${#lists.size(routes)}">5</b><span>精选主题旅游线路</span></div>
+    <div class="stat-box"><b>38</b><span>裹蒸粽、端砚与德庆肉桂</span></div>
+    <div class="stat-box"><b>小庆</b><span>随时问一句去哪玩</span></div>
+  </div>
+
+  <section class="section" style="padding-top:16px">
+    <div class="section-head">
+      <div><h2>景区精选</h2><p>从星湖峰林到鼎湖飞瀑，挑几处先去看看</p></div>
+      <a href="/attractions">查看全部景点 →</a>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" th:each="spot : ${featured}" th:href="@{'/attractions/' + ${spot.id}}">
+        <div class="card-img">
+          <img th:src="${spot.imageUrl}" th:alt="${spot.name}">
+          <span class="card-badge" th:text="${spot.level}">AAAA</span>
+          <span class="card-badge gold" style="left:auto;right:12px" th:text="${spot.district}">端州区</span>
+        </div>
+        <div class="card-body">
+          <h3 th:text="${spot.name}">七星岩</h3>
+          <p th:text="${spot.summary}">七座岩峰列似北斗</p>
+          <div class="card-meta">
+            <span th:text="'★ ' + ${spot.rating} + ' · ' + ${spot.viewCount} + ' 次浏览'">★ 4.9</span>
+            <span class="price" th:classappend="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? 'free'"
+                  th:text="${spot.ticketPrice.compareTo(T(java.math.BigDecimal).ZERO) == 0} ? '免费开放' : '¥' + ${spot.ticketPrice.stripTrailingZeros().toPlainString()}">
+              ¥70
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div><h2>按主题逛逛</h2><p>想看山、看老城，还是带小朋友走一趟，按心情挑</p></div>
+    </div>
+    <div class="chips">
+      <a class="chip" th:each="entry : ${categoryCounts}" th:href="@{/attractions(category=${entry.key})}"
+         th:text="${entry.key} + ' (' + ${entry.value} + ')'">自然风光</a>
+      <a class="chip" href="/attractions?district=端州区">端州区</a>
+      <a class="chip" href="/attractions?district=鼎湖区">鼎湖区</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div><h2>别人走过的路线</h2><p>本地策划排好的几天行程，省得自己翻攻略</p></div>
+      <a href="/routes">全部线路 →</a>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" th:each="r : ${routes}" th:href="@{'/routes/' + ${r.id}}">
+        <div class="card-img"><img th:src="${r.coverUrl}" th:alt="${r.title}">
+          <span class="card-badge" th:text="${r.theme}">山水秘境</span>
+        </div>
+        <div class="card-body">
+          <h3 th:text="${r.title}">星湖山水两日经典游</h3>
+          <p th:text="${r.subtitle}">七星岩 + 星湖湿地</p>
+          <div class="card-meta">
+            <span th:text="${r.days} + ' 天 · ' + ${r.difficulty}">2 天 · 轻松</span>
+            <span class="price" th:text="'¥' + ${r.price.stripTrailingZeros().toPlainString()}">¥398</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div><h2>砚都手信</h2><p>裹蒸粽、端砚、鼎湖山茶，还有今年新上的德庆肉桂</p></div>
+      <a href="/shop">进入商城 →</a>
+    </div>
+    <div class="grid grid-4">
+      <a class="card product-card" th:each="p : ${shopProducts}" th:href="@{'/shop/product/' + ${p.id}}">
+        <div class="product-img"><img th:src="${p.imageUrl}" th:alt="${p.name}" loading="lazy">
+          <span class="product-badge" th:text="${p.category}">分类</span></div>
+        <div class="product-body"><h3 th:text="${p.name}">商品</h3>
+          <p th:text="${p.summary}">规格</p>
+          <div class="product-foot"><span class="product-price">¥<span th:text="${p.price}">0</span></span>
+            <span class="tag" th:text="'已售 ' + ${p.sales}">已售</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div><h2>这座小站是怎么搭起来的</h2><p>写给同样在学 Web 开发的同学：功能背后用到的几项课程技术</p></div>
+    </div>
+    <div class="grid grid-4">
+      <div class="panel" style="margin:0">
+        <h3>登录与身份</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0">游客、策划员、管理员各看各的页面。Spring Security + BCrypt + RBAC 三级权限。</p>
+      </div>
+      <div class="panel" style="margin:0">
+        <h3>数据与检索</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0">20 张表存下景点、评论、订单与对话。Spring Data JPA + JPQL，默认 H2 开箱即跑。</p>
+      </div>
+      <div class="panel" style="margin:0">
+        <h3>快一点，再快一点</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0">热点景点与小庆知识库走 Caffeine 缓存；浏览计数、对话落库交给 @Async 异步线程。</p>
+      </div>
+      <div class="panel" style="margin:0">
+        <h3>消息与观测</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0">预约、下单后站内通知由发布/订阅消息总线异步送出，可切 RabbitMQ；AOP 记录接口耗时。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="origin-note" style="grid-template-columns:1fr;margin-bottom:36px">
+    <div>
+      <h3>写在最后</h3>
+      <p>做这个站的时候，我总想起大一第一次去七星岩：清晨湖上有雾，石桥上只有几位晨练的阿叔。后来又陆续去了鼎湖山、包公祠、德庆学宫，才发现肇庆不只有「山水」两个字，还有老街的粽香、祠堂的碑刻和高良镇晒场上的桂皮味。于是把景点、路线、留言和手信都放进这一页，算是一份写给端州的漫游笔记。</p>
+      <small>—— <span th:text="${site.author}">何宇华</span> · <span th:text="${site.studentId}">2520601502</span> · <span th:text="${site.className}">计算机科学与技术5班</span> · 2026 年冬</small>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

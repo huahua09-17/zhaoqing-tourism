@@ -1,0 +1,17 @@
+package com.zhaoqing.tourism.repository;
+
+import com.zhaoqing.tourism.entity.SysUser;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface SysUserRepository extends JpaRepository<SysUser, Long> {
+    Optional<SysUser> findByUsername(String username);
+    boolean existsByUsername(String username);
+    boolean existsByEmail(String email);
+
+    @Query("select count(u) from SysUser u")
+    long countAllUsers();
+}

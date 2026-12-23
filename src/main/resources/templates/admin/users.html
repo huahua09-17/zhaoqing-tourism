@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>用户与角色管理 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container section">
+  <div class="admin-nav">
+    <a href="/admin">工作台</a><a href="/admin/attractions">景点管理</a><a href="/admin/routes">线路管理</a>
+    <a href="/admin/comments">评论审核</a><a href="/admin/bookings">预约管理</a>
+    <a class="active" href="/admin/users">用户与角色</a><a href="/admin/knowledge">小庆知识库</a>
+  </div>
+  <div class="alert alert-success" th:if="${param.updated != null}">用户状态或角色已更新。</div>
+  <div class="panel"><h3>用户列表（<span th:text="${#lists.size(items)}">5</span>）</h3>
+    <div class="table-wrap" style="box-shadow:none"><table>
+      <thead><tr><th>ID</th><th>用户名</th><th>真实姓名</th><th>角色</th><th>状态</th><th>最后登录</th><th>操作</th></tr></thead>
+      <tbody><tr th:each="u : ${items}">
+        <td th:text="${u.id}">1</td><td><b th:text="${u.username}">admin</b></td>
+        <td th:text="${u.realName}">何宇华</td>
+        <td><span class="tag" th:each="r : ${u.roles}" th:text="${r.name}">角色</span></td>
+        <td><span class="status" th:classappend="'status-' + ${u.status}" th:text="${u.status}">ACTIVE</span></td>
+        <td th:text="${u.lastLoginAt != null ? #temporals.format(u.lastLoginAt,'yyyy-MM-dd HH:mm') : '未登录'}">—</td>
+        <td>
+          <form method="post" th:action="@{'/admin/users/' + ${u.id} + '/toggle'}" style="display:inline">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="btn btn-sm" th:classappend="${u.status == 'ACTIVE'} ? 'btn-danger' : 'btn-primary'" type="submit"
+                    th:text="${u.status == 'ACTIVE'} ? '禁用' : '启用'">禁用</button>
+          </form>
+          <form method="post" th:action="@{'/admin/users/' + ${u.id} + '/roles'}" style="display:inline-flex;gap:4px;align-items:center">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <select name="roleIds" multiple size="1" style="width:130px;padding:4px">
+              <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.name}"
+                      th:selected="${u.hasRoleCode(r.code)}">角色</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="submit">改角色</button>
+          </form>
+        </td>
+      </tr></tbody>
+    </table></div>
+  </div>
+  <div class="panel"><h3>RBAC 角色与权限矩阵</h3>
+    <div class="table-wrap" style="box-shadow:none"><table>
+      <thead><tr><th>角色</th><th>编码</th><th>权限点</th></tr></thead>
+      <tbody><tr th:each="r : ${roles}">
+        <td><b th:text="${r.name}">角色</b></td><td><code th:text="${r.code}">CODE</code></td>
+        <td><span class="tag" th:each="p : ${r.permissions}" th:text="${p.code}">perm</span></td>
+      </tr></tbody>
+    </table></div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div><script src="/js/app.js"></script>
+</body>
+</html>

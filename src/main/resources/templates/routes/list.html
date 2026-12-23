@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>精品线路 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-routes"><div class="container">
+  <div class="breadcrumb">首页 / 精品线路</div>
+  <h1>精品旅游线路</h1>
+  <p>按天排好的几条路，照着走就行；想改哪一站，随时问问小庆</p>
+  <span class="hero-caption">摄于 · 星湖绿道</span>
+</div></section>
+<div class="container section">
+  <div class="grid grid-3">
+    <a class="card" th:each="r : ${routes}" th:href="@{'/routes/' + ${r.id}}">
+      <div class="card-img"><img th:src="${r.coverUrl}" th:alt="${r.title}">
+        <span class="card-badge" th:text="${r.theme}">主题</span></div>
+      <div class="card-body">
+        <h3 th:text="${r.title}">线路名称</h3>
+        <p th:text="${r.subtitle}">副标题</p>
+        <div class="card-meta">
+          <span th:text="${r.days} + ' 天 · ' + ${r.difficulty}">2 天 · 轻松</span>
+          <span class="price" th:text="'¥' + ${r.price.stripTrailingZeros().toPlainString()}">¥398</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

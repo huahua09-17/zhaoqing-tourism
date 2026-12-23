@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>智能导游「小庆」· 肇庆文旅</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-guide"><div class="container">
+  <div class="breadcrumb">首页 / 智能导游</div>
+  <h1>智能导游「小庆」</h1>
+  <p>路上拿不准去哪、吃什么、怎么走，问小庆一声就好</p>
+  <span class="hero-caption">摄于 · 鼎湖山蝴蝶谷</span>
+</div></section>
+<div class="container section">
+  <div class="chat-layout">
+    <div class="chat-window">
+      <div class="chat-header">
+        <img src="/images/xiaoqing.svg" alt="小庆">
+        <div><b>小庆 · 肇庆智能导游</b><small>在线 · 熟悉 <span th:text="${#lists.size(knowledge)}">13</span> 条肇庆游玩问答 · 聊过的内容都记在个人中心</small></div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <img class="avatar" src="/images/xiaoqing.svg" alt="小庆">
+          <div>
+            <div class="msg-meta"><span>智能导游「小庆」</span><span class="badge-tech">欢迎语</span></div>
+            <div class="bubble" th:text="${site.author} + '，您好！我是肇庆智能导游「小庆」！想了解七星岩、鼎湖山，还是规划一条砚都漫游路线？'">
+              您好！我是肇庆智能导游「小庆」！
+            </div>
+          </div>
+        </div>
+        <div class="msg bot" th:each="h : ${history}">
+          <img class="avatar" src="/images/xiaoqing.svg" alt="小庆">
+          <div>
+            <div class="msg-meta"><span>历史对话</span><span class="badge-tech" th:text="${h.intent}">RECOMMEND</span></div>
+            <div class="bubble"><b>问：</b><span th:text="${h.question}">问题</span><br><b>答：</b><span th:text="${h.answer}">回答</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-bar" id="quickQuestions">
+        <button type="button" th:each="q : ${quickQuestions}" th:text="${q}">快捷提问</button>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text" placeholder="向小庆提问，例如：七星岩门票多少钱？" autocomplete="off">
+        <button class="btn btn-primary" id="chatSend" type="submit">发送</button>
+      </form>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3>可以这样问小庆</h3>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 8px">🗺️ 景点推荐与详情查询</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 8px">🎫 门票、开放时间与交通</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 8px">🍙 裹蒸粽与岭南美食寻味</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 8px">👨‍👩‍👧 亲子、红色研学与线路规划</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:0">💡 结合收藏与足迹的个性化推荐</p>
+      </div>
+      <div class="panel">
+        <h3>大家常问小庆</h3>
+        <div th:each="k : ${knowledge}" style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--line)">
+          <span th:text="${k.stdQuestion}">问题</span><span class="tag" th:text="${k.hitCount} + ' 次'">0 次</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

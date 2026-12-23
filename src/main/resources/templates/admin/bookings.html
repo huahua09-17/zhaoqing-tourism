@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>预约管理 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container section">
+  <div class="admin-nav">
+    <a th:href="@{${ctx}}">工作台</a><a th:href="@{${ctx} + '/attractions'}">景点管理</a>
+    <a th:href="@{${ctx} + '/routes'}">线路管理</a><a th:href="@{${ctx} + '/comments'}">评论审核</a>
+    <a class="active" th:href="@{${ctx} + '/bookings'}">预约管理</a>
+    <a th:if="${ctx == '/admin'}" href="/admin/users">用户与角色</a>
+    <a th:href="@{${ctx} + '/knowledge'}">小庆知识库</a>
+  </div>
+  <div class="alert alert-success" th:if="${param.updated != null}">预约状态已更新，消息总线已投递通知事件。</div>
+  <div class="panel"><h3>行程预约列表（<span th:text="${#lists.size(items)}">0</span>）</h3>
+    <div class="table-wrap" style="box-shadow:none"><table>
+      <thead><tr><th>预约单号</th><th>线路</th><th>出行日期</th><th>人数</th><th>联系人</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody><tr th:each="b : ${items}">
+        <td class="code-line" th:text="${b.bookingNo}">ZQ...</td>
+        <td th:text="${b.route.title}">线路</td>
+        <td th:text="${b.travelDate}">2026-12-26</td>
+        <td th:text="${b.peopleCount}">2</td>
+        <td th:text="${b.contactName + ' ' + b.contactPhone}">联系人</td>
+        <td><span class="status" th:classappend="'status-' + ${b.status}" th:text="${b.status}">PENDING</span></td>
+        <td style="white-space:nowrap" th:if="${ctx == '/admin'}">
+          <form method="post" th:action="@{${ctx} + '/bookings/' + ${b.id} + '/status'}" style="display:inline">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="status" value="CONFIRMED">
+            <button class="btn btn-primary btn-sm" type="submit">确认</button>
+          </form>
+          <form method="post" th:action="@{${ctx} + '/bookings/' + ${b.id} + '/status'}" style="display:inline">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="status" value="CANCELLED">
+            <button class="btn btn-danger btn-sm" type="submit">取消</button>
+          </form>
+        </td>
+        <td th:if="${ctx != '/admin'}" style="color:var(--muted);font-size:12px">仅查看（策划员无审批权限）</td>
+      </tr></tbody>
+    </table></div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div><script src="/js/app.js"></script>
+</body>
+</html>

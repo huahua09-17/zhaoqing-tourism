@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>文旅策划工作台 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-curator"><div class="container">
+  <div class="breadcrumb">首页 / 策划工作台</div>
+  <h1>文旅策划员工作台</h1>
+  <p th:text="${currentUser.realName} + '，今天也来打理一下肇庆的景点、线路与游客留言吧'">角色权限说明</p>
+  <span class="hero-caption">摄于 · 德庆学宫大成殿</span>
+</div></section>
+<div class="container section">
+  <div class="admin-nav">
+    <a class="active" href="/curator">工作台</a>
+    <a href="/curator/attractions">景点管理</a>
+    <a href="/curator/routes">线路管理</a>
+    <a href="/curator/comments">评论审核</a>
+    <a href="/curator/bookings">预约查看</a>
+    <a href="/curator/products">商城商品</a>
+    <a href="/curator/knowledge">小庆知识库</a>
+  </div>
+  <div class="stat-cards">
+    <div class="stat-card"><small>在库景点</small><b th:text="${spotCount}">16</b></div>
+    <div class="stat-card"><small>精品线路</small><b th:text="${routeCount}">5</b></div>
+    <div class="stat-card"><small>待审评论</small><b th:text="${pendingComments}">1</b></div>
+    <div class="stat-card"><small>小庆知识条目</small><b th:text="${knowledgeCount}">11</b></div>
+    <div class="stat-card"><small>商城商品</small><b th:text="${productCount}">36</b></div>
+  </div>
+  <div class="panel">
+    <h3>角色权限边界演示</h3>
+    <p style="color:var(--ink-2);font-size:14px">
+      本页由 <code>CURATOR</code> 角色访问。若直接在浏览器地址栏输入
+      <a href="/admin/users" style="color:var(--jade);font-weight:700">/admin/users</a>，
+      Spring Security 将拦截并返回 <b>403 权限不足</b>，直观体现 RBAC 权限隔离效果。
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <a class="btn btn-primary btn-sm" href="/curator/attractions">维护景点内容</a>
+      <a class="btn btn-outline btn-sm" href="/curator/comments">审核游客评论</a>
+      <a class="btn btn-ghost btn-sm" href="/admin/users">测试越权访问（403）</a>
+    </div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

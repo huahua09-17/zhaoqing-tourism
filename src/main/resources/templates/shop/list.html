@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>文旅商城 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-shop"><div class="container">
+  <div class="breadcrumb">首页 / 文旅商城</div>
+  <h1>砚都手信 · 文旅商城</h1>
+  <p>裹蒸粽、端砚、鼎湖山茶、德庆肉桂……挑一两样带回去，比明信片更有分量</p>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn btn-gold" href="/shop/cart">🛒 我的购物车<span class="cart-badge" th:text="${cartCount}">0</span></a>
+    <a class="btn btn-ghost" href="/shop/orders">我的订单</a>
+  </div>
+  <span class="hero-caption">摄于 · 星湖牌坊广场</span>
+</div></section>
+
+<div class="container section">
+  <div class="alert alert-success" th:if="${param.added != null}">已加入购物车，可继续挑选或前往结算。</div>
+
+  <div class="section-head">
+    <div><h2>品类导航</h2><p>吃的、用的、带得走的，按品类慢慢翻</p></div>
+    <span style="font-size:13px;color:var(--muted)">共 <b th:text="${#lists.size(products)}">38</b> 件手信</span>
+  </div>
+  <div class="shop-cats">
+    <a class="shop-cat" th:classappend="${category == '全部'} ? 'active'" href="/shop">全部商品</a>
+    <a class="shop-cat" th:each="entry : ${categories}" th:classappend="${category == entry.key} ? 'active'"
+       th:href="@{'/shop?category=' + ${entry.key}}">
+      <span th:text="${entry.key}">分类</span><small th:text="${entry.value}">0</small>
+    </a>
+  </div>
+
+  <form class="filter-bar" method="get" action="/shop">
+    <input type="hidden" name="category" th:value="${category}">
+    <div class="field" style="flex:1"><label>关键词搜索</label>
+      <input type="text" name="keyword" th:value="${keyword}" placeholder="搜点什么？裹蒸粽、端砚、贡柑、德庆肉桂…"></div>
+    <button class="btn btn-primary" type="submit">搜 索</button>
+    <a class="btn btn-ghost" href="/shop">重 置</a>
+  </form>
+
+  <div class="grid grid-4" th:if="${!#lists.isEmpty(products)}">
+    <article class="card product-card" th:each="p : ${products}">
+      <a th:href="@{'/shop/product/' + ${p.id}}" class="product-img">
+        <img th:src="${p.imageUrl}" th:alt="${p.name}" loading="lazy">
+        <span class="product-badge" th:text="${p.category}">端砚与砚雕</span>
+        <span class="product-origin" th:text="${p.origin}">肇庆市</span>
+      </a>
+      <div class="product-body">
+        <h3 th:text="${p.name}">商品名称</h3>
+        <p th:text="${p.summary}">规格说明</p>
+        <div class="product-foot">
+          <span class="product-price">¥<span th:text="${p.price}">0</span><small th:if="${p.originalPrice != null}" th:text="'¥' + ${p.originalPrice}">¥0</small></span>
+          <span class="tag" th:text="'已售 ' + ${p.sales}">已售 0</span>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a class="btn btn-primary btn-sm" th:href="@{'/shop/product/' + ${p.id}}">查看详情</a>
+          <form method="post" th:action="@{'/shop/cart/add/' + ${p.id}}" style="flex:1">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" name="quantity" value="1">
+            <button class="btn btn-gold btn-sm" type="submit" style="width:100%">加入购物车</button>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="alert alert-info" th:if="${#lists.isEmpty(products)}">没有找到匹配的商品，换个关键词试试。</div>
+
+  <div class="origin-note">
+    <img src="/images/real/shop/rougui_origin.jpg" alt="德庆高良镇肉桂晒场">
+    <div>
+      <h3>产地小记 · 德庆高良的肉桂香</h3>
+      <p>德庆高良镇种桂已有数百年，每年入冬剥下桂皮，就摊在村口晒场上一层层翻晾。日头晒足了，桂皮卷曲成筒，断面泛出油光，煲汤时放一小段，整间屋子都是清甜的香气。这次商城新上的刮皮桂心卷与礼盒，便是从这片晒场寄出的。</p>
+      <small>德庆高良镇晒场实拍 · 每年入冬，桂皮就摊在村口一层层翻晾</small>
+    </div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+</body>
+</html>

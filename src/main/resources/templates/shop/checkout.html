@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>确认订单 · 肇庆文旅商城</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-shop"><div class="container">
+  <div class="breadcrumb">首页 / 文旅商城 / 确认订单</div>
+  <h1>确认订单</h1>
+  <p>填好收件地址和电话，我们尽快把砚都的味道寄给您</p>
+  <span class="hero-caption">摄于 · 星湖牌坊广场</span>
+</div></section>
+
+<div class="container section">
+  <div class="detail-layout">
+    <div class="panel">
+      <h2 style="margin-top:0">收货信息</h2>
+      <form method="post" action="/shop/checkout">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <div class="field"><label>收货人</label><input type="text" name="receiverName" th:value="${currentName}" required></div>
+        <div class="field"><label>联系电话</label><input type="text" name="receiverPhone" th:value="${currentPhone}" required></div>
+        <div class="field"><label>收货地址</label><input type="text" name="address" placeholder="例如：肇庆市端州区七星岩牌坊广场东侧" required></div>
+        <div class="field"><label>订单备注（选填）</label><textarea name="remark" rows="3" placeholder="如：请工作日送达、需要贺卡等"></textarea></div>
+        <button class="btn btn-gold btn-block" type="submit">提交订单并支付（演示）</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">订单明细</h2>
+      <div th:each="c : ${items}" class="cart-row">
+        <img th:src="${c.product.imageUrl}" th:alt="${c.product.name}">
+        <div class="cart-info"><h4 th:text="${c.product.name}">商品</h4>
+          <span class="tag" th:text="'× ' + ${c.quantity}">× 1</span></div>
+        <b>¥<span th:text="${c.product.price * c.quantity}">0</span></b>
+      </div>
+      <div class="cart-total"><span>应付总额</span><b>¥<span th:text="${total}">0</span></b></div>
+      <p style="font-size:12px;color:#859793">本系统为课程演示项目，不涉及真实支付与物流。</p>
+    </div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+</body>
+</html>

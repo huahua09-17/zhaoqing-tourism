@@ -1,0 +1,10 @@
+# 切换 MySQL：java -jar target/zhaoqing-tourism-1.0.0.jar --spring.profiles.active=mysql
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/zhaoqing_tourism?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: none

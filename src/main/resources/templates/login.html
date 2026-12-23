@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}">
+  <meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>用户登录 · 肇庆文旅</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="auth-wrap">
+  <div class="auth-card">
+    <h2>欢迎回到肇庆文旅</h2>
+    <p class="sub">登录后即可收藏景点、发表评论、预约行程，并与智能导游「小庆」深度互动</p>
+
+    <div class="alert alert-error" th:if="${error}">用户名或密码错误，请核对后重试。</div>
+    <div class="alert alert-success" th:if="${registered}">注册成功！请使用新账号登录。</div>
+    <div class="alert alert-info" th:if="${logout}">您已安全退出登录。</div>
+
+    <form method="post" action="/login">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="field"><label for="username">用户名</label>
+        <input id="username" name="username" type="text" placeholder="请输入用户名" required autofocus></div>
+      <div class="field"><label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="请输入密码" required></div>
+      <button class="btn btn-primary btn-block" type="submit">登 录</button>
+    </form>
+
+    <div class="demo-accounts">
+      <b>测试账号（密码均已 BCrypt 加密存库）</b>
+      <div>管理员：<code>admin</code> / <code>admin123</code>　（何宇华 · 全部权限）</div>
+      <div>策划员：<code>curator</code> / <code>curator123</code>　（内容运营与审核）</div>
+      <div>游　客：<code>tourist</code> / <code>tourist123</code>　（收藏/评论/预约）</div>
+      <div>演示号：<code>demo</code> / <code>123456</code>　（何宇华 · 游客）</div>
+    </div>
+
+    <div class="auth-switch">还没有账号？<a href="/register">立即注册 →</a> ｜ <a href="/guide">以游客身份咨询小庆</a></div>
+  </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

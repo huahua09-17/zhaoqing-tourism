@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>个人中心 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-my"><div class="container">
+  <div class="breadcrumb">首页 / 个人中心</div>
+  <h1 th:text="${currentUser.realName} + ' 的个人中心'">个人中心</h1>
+  <p th:text="'收藏过的风景、写过的评价、订好的行程和手信订单，都在 ' + ${currentUser.realName} + ' 这一页'">账号信息</p>
+  <span class="hero-caption">摄于 · 披云楼与宋城墙</span>
+</div></section>
+<div class="container section">
+  <div class="alert alert-success" th:if="${param.booked != null}">预约提交成功！确认消息稍后会出现在下方通知里。</div>
+
+  <div class="panel">
+    <h3>账号与权限</h3>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <img th:src="${currentUser.avatar ?: '/images/avatar-tourist.svg'}" alt="" style="width:64px;height:64px;border-radius:50%">
+      <div>
+        <div style="font-size:18px;font-weight:700" th:text="${currentUser.realName} + '（@' + ${currentUser.username} + '）'">用户</div>
+        <div style="font-size:13px;color:var(--muted)" th:text="${currentUser.bio ?: '肇庆文旅游客'}">简介</div>
+        <div style="margin-top:6px"><span class="tag" th:each="r : ${currentUser.roles}" th:text="${r.name + ' · ' + r.description}">角色</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="panel">
+      <h3>我的收藏（<span th:text="${#lists.size(favorites)}">0</span>）</h3>
+      <div th:each="f : ${favorites}" style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+        <img th:src="${f.attraction.imageUrl}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:7px">
+        <a th:href="@{'/attractions/' + ${f.attraction.id}}" th:text="${f.attraction.name}" style="font-weight:600;flex:1">景点</a>
+        <small style="color:var(--muted)" th:text="${f.attraction.district}">区域</small>
+      </div>
+      <p th:if="${#lists.isEmpty(favorites)}" style="color:var(--muted);font-size:13px">还没有收藏景点，去景点巡礼逛逛吧。</p>
+    </div>
+
+    <div class="panel">
+      <h3>我的预约（<span th:text="${#lists.size(bookings)}">0</span>）</h3>
+      <div th:each="b : ${bookings}" style="padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <div style="display:flex;justify-content:space-between;gap:8px">
+          <b th:text="${b.route.title}">线路</b>
+          <span class="status" th:classappend="'status-' + ${b.status}" th:text="${b.status}">PENDING</span>
+        </div>
+        <div style="color:var(--muted);font-size:12px" th:text="${b.bookingNo} + ' · ' + ${b.travelDate} + ' 出发 · ' + ${b.peopleCount} + ' 人'">详情</div>
+      </div>
+      <a class="btn btn-outline btn-sm" href="/bookings/new" style="margin-top:12px">+ 新建预约</a>
+    </div>
+
+    <div class="panel">
+      <h3>我的商城订单（<span th:text="${#lists.size(shopOrders)}">0</span>）</h3>
+      <div th:each="o : ${shopOrders}" style="padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <div style="display:flex;justify-content:space-between;gap:8px">
+          <b th:text="${o.orderNo}">订单号</b>
+          <span class="status" th:classappend="'status-' + ${o.status}" th:text="${o.status}">PAID</span>
+        </div>
+        <div style="color:var(--muted);font-size:12px"
+             th:text="'共 ' + ${#lists.size(o.items)} + ' 件商品 · 合计 ¥' + ${o.totalAmount}">订单金额</div>
+      </div>
+      <p th:if="${#lists.isEmpty(shopOrders)}" style="color:var(--muted);font-size:13px">暂无商城订单。</p>
+      <a class="btn btn-outline btn-sm" href="/shop" style="margin-top:12px">逛文旅商城 →</a>
+    </div>
+
+    <div class="panel">
+      <h3>我的评论（<span th:text="${#lists.size(comments)}">0</span>）</h3>
+      <div th:each="c : ${comments}" style="padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <div style="display:flex;justify-content:space-between">
+          <b th:text="${c.attractionId} + ' 号景点'">景点</b>
+          <span class="status" th:classappend="'status-' + ${c.status}" th:text="${c.status}">PENDING</span>
+        </div>
+        <div th:text="${c.content}" style="color:var(--ink-2)">评论内容</div>
+      </div>
+      <p th:if="${#lists.isEmpty(comments)}" style="color:var(--muted);font-size:13px">暂无评论。</p>
+    </div>
+
+    <div class="panel">
+      <h3>站内通知（<span th:text="${#lists.size(notifications)}">0</span>）</h3>
+      <form method="post" action="/my/notifications/read-all" style="margin-bottom:10px">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="btn btn-ghost btn-sm" type="submit">全部标为已读</button>
+      </form>
+      <div th:each="n : ${notifications}" style="padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <div><b th:text="${n.title}">标题</b> <span class="tag" th:if="${!n.read}">未读</span></div>
+        <div style="color:var(--ink-2)" th:text="${n.content}">内容</div>
+        <small style="color:var(--muted)" th:text="${#temporals.format(n.createdAt,'MM-dd HH:mm')}">时间</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>与「小庆」的最近对话（<span th:text="${#lists.size(conversations)}">0</span>）</h3>
+    <div th:each="c : ${conversations}" style="padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">
+      <div><b style="color:var(--jade)">问：</b><span th:text="${c.question}">问题</span>
+        <span class="badge-tech" th:text="${c.intent}">INTENT</span></div>
+      <div style="color:var(--ink-2);margin-top:4px"><b>小庆答：</b><span th:text="${c.answer}">回答</span></div>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/guide" style="margin-top:12px">继续咨询小庆 →</a>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: fab}"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

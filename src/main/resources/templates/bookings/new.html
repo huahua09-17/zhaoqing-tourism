@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"><meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>行程预约 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-booking"><div class="container">
+  <div class="breadcrumb">首页 / 行程预约</div><h1>预约您的砚都之旅</h1>
+  <p>挑个好日子，把人数和想去的景点填好，剩下的交给我们确认</p>
+  <span class="hero-caption">摄于 · 星湖湿地</span>
+</div></section>
+<div class="container section" style="max-width:720px">
+  <div class="panel">
+    <form method="post" action="/bookings">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="field" style="margin-bottom:14px"><label>选择旅游线路</label>
+        <select name="routeId" required>
+          <option th:each="r : ${routes}" th:value="${r.id}" th:text="${r.title + '（' + r.days + '天 · ¥' + r.price.stripTrailingZeros().toPlainString() + '）'}"
+                  th:selected="${selectedRouteId != null and selectedRouteId == r.id}">线路</option>
+        </select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="field"><label>出行日期</label><input type="date" name="travelDate" th:min="${minDate}" required></div>
+        <div class="field"><label>出行人数</label><input type="number" name="peopleCount" value="2" min="1" max="50" required></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+        <div class="field"><label>联系人</label><input type="text" name="contactName" th:value="${currentUser?.realName}" required></div>
+        <div class="field"><label>联系电话</label><input type="tel" name="contactPhone" th:value="${currentUser?.phone}" required></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label>备注（选填）</label>
+        <textarea name="remark" rows="3" placeholder="例如：需要儿童餐、老人同行、希望安排湖景酒店…"></textarea></div>
+      <button class="btn btn-primary btn-block" style="margin-top:18px" type="submit">提交预约</button>
+    </form>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

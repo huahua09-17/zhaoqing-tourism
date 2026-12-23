@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>肇庆文旅 · 山水砚都</h4>
+        <p>翻过宋城墙，沿星湖绿道骑一圈，再吃一颗刚出锅的裹蒸粽——这便是肇庆。</p>
+        <p class="footer-bottom-note" style="opacity:.72;font-size:12px">Spring Boot 3 · Thymeleaf · Security · Data JPA · Caffeine · 消息总线</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <p><a href="/attractions">景点巡礼</a> · <a href="/routes">精品线路</a></p>
+        <p><a href="/guide">智能导游「小庆」</a> · <a href="/my">个人中心</a></p>
+        <p><a href="/h2-console">H2 数据库控制台</a></p>
+      </div>
+      <div>
+        <h4>课程设计信息</h4>
+        <p>课程：<span th:text="${site.course}">Web应用开发综合实践</span></p>
+        <p>开课部门：计算机学院 · 计算机系 · <span th:text="${site.location}">科创楼103</span></p>
+        <p>任课教师：<span th:text="${site.teacher}">许亚菲</span></p>
+        <p>设计者：<span class="credit-highlight" th:text="${site.author}">何宇华</span> ｜ 学号：<span class="credit-highlight" th:text="${site.studentId}">2520601502</span></p>
+        <p>班级：<span th:text="${site.className}">计算机科学与技术5班</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 肇庆文旅平台 · 课程考查作品 · 设计者 <b class="credit-highlight" th:text="${site.author}">何宇华</b></span>
+      <span>肇庆文旅 · 慢慢逛，慢慢记</span>
+    </div>
+  </div>
+</footer>
+
+<a th:fragment="fab" class="guide-fab" href="/guide" title="咨询智能导游小庆">
+  <img src="/images/xiaoqing.svg" alt="小庆">
+  <span>问问小庆</span>
+</a>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>系统管理控制台 · 肇庆文旅</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<section class="page-hero hero-spot-admin"><div class="container">
+  <div class="breadcrumb">首页 / 管理后台</div>
+  <h1 th:text="${panelTitle}">系统管理控制台</h1>
+  <p>账号与权限、景点与商城、留言与预约，还有站内运行状况，都在这里看</p>
+  <span class="hero-caption">摄于 · 肇庆宋城墙</span>
+</div></section>
+<div class="container section">
+  <div class="admin-nav">
+    <a class="active" href="/admin">总览监控</a>
+    <a href="/admin/attractions">景点管理</a>
+    <a href="/admin/routes">线路管理</a>
+    <a href="/admin/comments">评论审核 <span th:if="${pendingCommentCount > 0}" th:text="'(' + ${pendingCommentCount} + ')'"></span></a>
+    <a href="/admin/bookings">预约管理 <span th:if="${pendingBookingCount > 0}" th:text="'(' + ${pendingBookingCount} + ')'"></span></a>
+    <a href="/admin/products">商城商品</a><a href="/admin/shop-orders">商城订单</a>
+    <a href="/admin/users">用户与角色</a>
+    <a href="/admin/knowledge">小庆知识库</a>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card"><small>注册用户</small><b th:text="${userCount}">5</b></div>
+    <div class="stat-card"><small>景点 / 线路</small><b th:text="${attractionCount} + ' / ' + ${routeCount}">16 / 5</b></div>
+    <div class="stat-card"><small>待审评论 / 待处理预约</small><b th:text="${pendingCommentCount} + ' / ' + ${pendingBookingCount}">1 / 1</b></div>
+    <div class="stat-card"><small>小庆对话次数</small><b th:text="${conversationCount}">1</b></div>
+    <div class="stat-card"><small>商城商品 / 订单</small><b th:text="${productCount} + ' / ' + ${shopOrderCount}">36 / 2</b></div>
+    <div class="stat-card"><small>商城累计销售额</small><b th:text="'¥' + ${shopSalesTotal}">¥0</b></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="panel">
+      <h3>Caffeine 缓存运行指标（Spring Cache）</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px">
+        累计缓存命中 <b style="color:var(--jade)" th:text="${cacheHitTotal}">0</b> 次 ·
+        重复访问景点/线路/小庆知识库时命中率持续上升
+      </p>
+      <div class="table-wrap" style="box-shadow:none">
+        <table><thead><tr><th>缓存区</th><th>命中</th><th>未命中</th><th>命中率</th><th>条目数</th></tr></thead>
+        <tbody>
+        <tr th:each="entry : ${cacheStats}">
+          <td><code th:text="${entry.key}">attractions</code></td>
+          <td th:text="${entry.value.hitCount}">0</td>
+          <td th:text="${entry.value.missCount}">0</td>
+          <td><b style="color:var(--jade)" th:text="${entry.value.hitRate}">0%</b></td>
+          <td th:text="${entry.value.size}">0</td>
+        </tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>消息中间件与异步任务监控</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px">
+        消息总数 <b style="color:var(--jade)" th:text="${messageTotal}">1</b> ·
+        已消费 <b th:text="${messageProcessed}">1</b> ·
+        失败 <b th:text="${messageFailed}">0</b> ·
+        AOP 累计请求 <b th:text="${requestCount}">0</b> 次（均值 <span th:text="${avgMillis}">0</span> ms）
+      </p>
+      <div class="table-wrap" style="box-shadow:none;max-height:260px;overflow-y:auto">
+        <table><thead><tr><th>主题 Topic</th><th>消息 ID</th><th>状态</th><th>时间</th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${recentMessages}">
+          <td><code th:text="${m.topic}">booking.created</code></td>
+          <td class="code-line" th:text="${m.messageId}">MSG-...</td>
+          <td><span class="status" th:classappend="'status-' + ${m.status}" th:text="${m.status}">PROCESSED</span></td>
+          <td th:text="${#temporals.format(m.createdAt,'HH:mm:ss')}">12:00:00</td>
+        </tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>热门景点排行（按浏览量）</h3>
+    <div class="table-wrap" style="box-shadow:none">
+      <table><thead><tr><th>排名</th><th>景点</th><th>分类</th><th>区域</th><th>评分</th><th>浏览量</th></tr></thead>
+      <tbody>
+      <tr th:each="s, iter : ${topAttractions}">
+        <td th:text="${iter.count}">1</td>
+        <td><a th:href="@{'/attractions/' + ${s.id}}" th:text="${s.name}" style="color:var(--jade);font-weight:600">景点</a></td>
+        <td th:text="${s.category}">自然风光</td>
+        <td th:text="${s.district}">端州区</td>
+        <td th:text="'★ ' + ${s.rating}">★ 4.9</td>
+        <td th:text="${s.viewCount}">0</td>
+      </tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2fa89a"/><stop offset="100%" stop-color="#166b66"/></linearGradient></defs>
+<circle cx="60" cy="60" r="58" fill="url(#a)"/>
+<path d="M 26 78 Q 60 30 94 78" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="44" cy="56" r="5" fill="#fff"/><circle cx="76" cy="56" r="5" fill="#fff"/>
+<path d="M 48 74 Q 60 84 72 74" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="107" text-anchor="middle" font-size="14" fill="#fff" font-family="Microsoft YaHei">小庆</text>
+</svg>
