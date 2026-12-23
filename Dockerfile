@@ -10,5 +10,5 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/zhaoqing-tourism-1.0.0.jar app.jar
 EXPOSE 8080
-ENV JAVA_TOOL_OPTIONS="-Xmx220m -XX:MaxMetaspaceSize=110m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -Djava.awt.headless=true"
+ENV JAVA_TOOL_OPTIONS="-Xmx150m -XX:MaxMetaspaceSize=80m -XX:ReservedCodeCacheSize=48m -XX:MaxDirectMemorySize=32m -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -Djava.awt.headless=true"
 CMD ["java", "-jar", "/app/app.jar"]

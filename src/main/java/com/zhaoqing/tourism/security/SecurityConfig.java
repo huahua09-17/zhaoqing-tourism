@@ -58,7 +58,7 @@ public class SecurityConfig {
                         "/shop", "/shop/product/**",
                         "/login", "/register", "/do-register",
                         "/css/**", "/js/**", "/images/**", "/favicon.ico",
-                        "/h2-console/**", "/error/**").permitAll()
+                        "/h2-console/**", "/error/**", "/health").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/curator/**").hasAnyRole("ADMIN", "CURATOR")
                 .requestMatchers("/my/**", "/favorites/**", "/comments/**", "/bookings/**",

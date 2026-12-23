@@ -1,5 +1,9 @@
 server:
   port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: 40
+      min-spare: 4
   servlet:
     encoding:
       charset: UTF-8
