@@ -6,11 +6,12 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
-REPO_ID = "huahua09-17/zhaoqing-tourism"
 ROOT = Path(__file__).resolve().parents[2]  # repository root
 HF_DIR = ROOT / "deploy" / "hf"
 
 api = HfApi(token=os.environ["HF_TOKEN"])
+username = api.whoami()["name"]
+REPO_ID = f"{username}/zhaoqing-tourism"
 api.create_repo(
     repo_id=REPO_ID,
     repo_type="space",
